@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software or archived experimental outputs, please cite the accompanying UMUAI manuscript."
+message: "If you use this software or archived experimental outputs, please cite the accompanying UMUAI manuscript and Zenodo concept DOI."
 title: "How Should Sequential Recommenders Discount the Past? Heavy-Tailed Temporal Kernels, Repeat Consumption, and Periodicity in Closed-Form Item-Item Models"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-11-29"
+doi: "10.5281/zenodo.24642718"
 license: MIT
 repository-code: "https://github.com/chunjieyan/temporal-discounting-closed-form-rec"
 authors:
