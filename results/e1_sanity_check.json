@@ -1,0 +1,122 @@
+{
+  "MovieLens-1M": {
+    "GRU4Rec": {
+      "best_cfg": {
+        "d_model": 64,
+        "dropout": 0.2,
+        "lr": 0.001
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "Recall@10": 30.4801,
+          "NDCG@10": 17.708,
+          "Recall@20": 41.3411,
+          "NDCG@20": 20.4451,
+          "val_NDCG@10": 18.8324,
+          "best_epoch": 97,
+          "train_time_gpu_sec": 240.7
+        }
+      ],
+      "Recall@10_mean": 30.4801,
+      "Recall@10_std": 0.0,
+      "NDCG@10_mean": 17.708,
+      "NDCG@10_std": 0.0,
+      "Recall@20_mean": 41.3411,
+      "Recall@20_std": 0.0,
+      "NDCG@20_mean": 20.4451,
+      "NDCG@20_std": 0.0,
+      "train_time_gpu_sec_mean": 240.7,
+      "train_time_gpu_sec_std": 0.0
+    },
+    "SASRec": {
+      "best_cfg": {
+        "d_model": 64,
+        "dropout": 0.2,
+        "lr": 0.001
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "Recall@10": 32.5662,
+          "NDCG@10": 18.8952,
+          "Recall@20": 43.9901,
+          "NDCG@20": 21.7641,
+          "val_NDCG@10": 20.0428,
+          "best_epoch": 75,
+          "train_time_gpu_sec": 469.88
+        }
+      ],
+      "Recall@10_mean": 32.5662,
+      "Recall@10_std": 0.0,
+      "NDCG@10_mean": 18.8952,
+      "NDCG@10_std": 0.0,
+      "Recall@20_mean": 43.9901,
+      "Recall@20_std": 0.0,
+      "NDCG@20_mean": 21.7641,
+      "NDCG@20_std": 0.0,
+      "train_time_gpu_sec_mean": 469.88,
+      "train_time_gpu_sec_std": 0.0
+    }
+  },
+  "Amazon_Beauty": {
+    "GRU4Rec": {
+      "best_cfg": {
+        "d_model": 64,
+        "dropout": 0.5,
+        "lr": 0.001
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "Recall@10": 6.4168,
+          "NDCG@10": 3.6645,
+          "Recall@20": 9.158,
+          "NDCG@20": 4.3521,
+          "val_NDCG@10": 4.8037,
+          "best_epoch": 28,
+          "train_time_gpu_sec": 116.34
+        }
+      ],
+      "Recall@10_mean": 6.4168,
+      "Recall@10_std": 0.0,
+      "NDCG@10_mean": 3.6645,
+      "NDCG@10_std": 0.0,
+      "Recall@20_mean": 9.158,
+      "Recall@20_std": 0.0,
+      "NDCG@20_mean": 4.3521,
+      "NDCG@20_std": 0.0,
+      "train_time_gpu_sec_mean": 116.34,
+      "train_time_gpu_sec_std": 0.0
+    },
+    "SASRec": {
+      "best_cfg": {
+        "d_model": 64,
+        "dropout": 0.5,
+        "lr": 0.001
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "Recall@10": 9.4397,
+          "NDCG@10": 5.7144,
+          "Recall@20": 12.9321,
+          "NDCG@20": 6.5975,
+          "val_NDCG@10": 7.0392,
+          "best_epoch": 30,
+          "train_time_gpu_sec": 164.93
+        }
+      ],
+      "Recall@10_mean": 9.4397,
+      "Recall@10_std": 0.0,
+      "NDCG@10_mean": 5.7144,
+      "NDCG@10_std": 0.0,
+      "Recall@20_mean": 12.9321,
+      "Recall@20_std": 0.0,
+      "NDCG@20_mean": 6.5975,
+      "NDCG@20_std": 0.0,
+      "train_time_gpu_sec_mean": 164.93,
+      "train_time_gpu_sec_std": 0.0
+    }
+  }
+}

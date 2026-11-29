@@ -1,0 +1,492 @@
+{
+  "MovieLens-1M": {
+    "Pop": {
+      "time_sec": 0.019,
+      "Recall@10": 4.255,
+      "NDCG@10": 2.086,
+      "Recall@20": 7.3841,
+      "NDCG@20": 2.867
+    },
+    "GF-CF": {
+      "time_sec": 12.749,
+      "Recall@10": 6.4901,
+      "NDCG@10": 3.2402,
+      "Recall@20": 10.7119,
+      "NDCG@20": 4.2905
+    },
+    "BSPM": {
+      "time_sec": 33.894,
+      "Recall@10": 7.7649,
+      "NDCG@10": 4.0394,
+      "Recall@20": 13.9238,
+      "NDCG@20": 5.5909,
+      "best_cfg": {
+        "sharpen_w": 0.1,
+        "power_p": 0.4
+      }
+    },
+    "EASE": {
+      "time_sec": 0.432,
+      "Recall@10": 13.957,
+      "NDCG@10": 6.9933,
+      "Recall@20": 22.0364,
+      "NDCG@20": 9.0243,
+      "best_cfg": {
+        "reg_weight": 200.0
+      }
+    },
+    "S-Walk": {
+      "time_sec": 17.227,
+      "Recall@10": 26.0099,
+      "NDCG@10": 14.8517,
+      "Recall@20": 35.5795,
+      "NDCG@20": 17.2658,
+      "best_cfg": {
+        "alpha": 4.0,
+        "beta": 4.0,
+        "gamma": 0.3
+      }
+    },
+    "Time-ItemKNN": {
+      "time_sec": 3.714,
+      "Recall@10": 13.8245,
+      "NDCG@10": 7.0507,
+      "Recall@20": 21.2252,
+      "NDCG@20": 8.9125,
+      "best_cfg": {
+        "tau_mult": 1.0,
+        "tau_pos": 5.0
+      }
+    },
+    "STAN": {
+      "time_sec": 1.249,
+      "Recall@10": 2.0199,
+      "NDCG@10": 1.029,
+      "Recall@20": 3.1126,
+      "NDCG@20": 1.3018,
+      "best_cfg": {
+        "tau_mult": 20.0,
+        "tau_pos": 5.0
+      }
+    },
+    "SLIST_Official": {
+      "time_sec": 2.722,
+      "Recall@10": 25.1159,
+      "NDCG@10": 14.407,
+      "Recall@20": 33.4934,
+      "NDCG@20": 16.5153,
+      "best_cfg": {
+        "reg": 150.0,
+        "tau_pos": 6.0,
+        "alpha_mix": 0.7
+      }
+    },
+    "TALE_Official": {
+      "time_sec": 4.627,
+      "Recall@10": 26.4901,
+      "NDCG@10": 15.8515,
+      "Recall@20": 34.6854,
+      "NDCG@20": 17.917,
+      "best_cfg": {
+        "reg_weight": 200.0,
+        "tau_train": 0.0017129629632108845,
+        "c": 0.05,
+        "beta": -0.01,
+        "tau_inf": 6.0,
+        "window_days": 14.0
+      }
+    }
+  },
+  "KuaiRec": {
+    "Pop": {
+      "time_sec": 0.007,
+      "Recall@10": 7.8114,
+      "NDCG@10": 4.6752,
+      "Recall@20": 9.9226,
+      "NDCG@20": 5.1974
+    },
+    "GF-CF": {
+      "time_sec": 0.29,
+      "Recall@10": 8.2336,
+      "NDCG@10": 4.1524,
+      "Recall@20": 13.5116,
+      "NDCG@20": 5.4645
+    },
+    "BSPM": {
+      "time_sec": 0.802,
+      "Recall@10": 8.5855,
+      "NDCG@10": 4.3541,
+      "Recall@20": 14.0746,
+      "NDCG@20": 5.7351,
+      "best_cfg": {
+        "sharpen_w": 0.1,
+        "power_p": 0.4
+      }
+    },
+    "EASE": {
+      "time_sec": 0.233,
+      "Recall@10": 9.7818,
+      "NDCG@10": 5.6142,
+      "Recall@20": 15.5524,
+      "NDCG@20": 7.0596,
+      "best_cfg": {
+        "reg_weight": 1000.0
+      }
+    },
+    "S-Walk": {
+      "time_sec": 1.756,
+      "Recall@10": 21.3934,
+      "NDCG@10": 13.0486,
+      "Recall@20": 28.1492,
+      "NDCG@20": 14.7549,
+      "best_cfg": {
+        "alpha": 4.0,
+        "beta": 4.0,
+        "gamma": 0.3
+      }
+    },
+    "Time-ItemKNN": {
+      "time_sec": 0.918,
+      "Recall@10": 8.9374,
+      "NDCG@10": 4.5743,
+      "Recall@20": 15.0598,
+      "NDCG@20": 6.1115,
+      "best_cfg": {
+        "tau_mult": 1.0,
+        "tau_pos": 5.0
+      }
+    },
+    "STAN": {
+      "time_sec": 0.182,
+      "Recall@10": 18.9303,
+      "NDCG@10": 11.2762,
+      "Recall@20": 25.2639,
+      "NDCG@20": 12.8825,
+      "best_cfg": {
+        "tau_mult": 20.0,
+        "tau_pos": 2.0
+      }
+    },
+    "SLIST_Official": {
+      "time_sec": 0.62,
+      "Recall@10": 19.2118,
+      "NDCG@10": 11.2386,
+      "Recall@20": 26.3195,
+      "NDCG@20": 13.0411,
+      "best_cfg": {
+        "reg": 300.0,
+        "tau_pos": 3.0,
+        "alpha_mix": 0.7
+      }
+    },
+    "TALE_Official": {
+      "time_sec": 0.862,
+      "Recall@10": 22.0971,
+      "NDCG@10": 13.1966,
+      "Recall@20": 28.5714,
+      "NDCG@20": 14.8237,
+      "best_cfg": {
+        "reg_weight": 500.0,
+        "tau_train": 0.5,
+        "c": 0.4,
+        "beta": -0.15,
+        "tau_inf": 3.0,
+        "window_days": 14.0
+      }
+    }
+  },
+  "Amazon_Toys": {
+    "Pop": {
+      "time_sec": 0.167,
+      "Recall@10": 0.9015,
+      "NDCG@10": 0.529,
+      "Recall@20": 1.6227,
+      "NDCG@20": 0.7043
+    },
+    "GF-CF": {
+      "time_sec": 2.376,
+      "Recall@10": 7.5881,
+      "NDCG@10": 4.5339,
+      "Recall@20": 9.9526,
+      "NDCG@20": 5.1317
+    },
+    "BSPM": {
+      "time_sec": 23.887,
+      "Recall@10": 8.3557,
+      "NDCG@10": 4.9944,
+      "Recall@20": 10.8026,
+      "NDCG@20": 5.6136,
+      "best_cfg": {
+        "sharpen_w": 0.1,
+        "power_p": 0.4
+      }
+    },
+    "EASE": {
+      "time_sec": 2.519,
+      "Recall@10": 8.3093,
+      "NDCG@10": 4.8525,
+      "Recall@20": 11.0911,
+      "NDCG@20": 5.5537,
+      "best_cfg": {
+        "reg_weight": 200.0
+      }
+    },
+    "S-Walk": {
+      "time_sec": 11.594,
+      "Recall@10": 10.5296,
+      "NDCG@10": 6.8021,
+      "Recall@20": 13.4401,
+      "NDCG@20": 7.5337,
+      "best_cfg": {
+        "alpha": 2.0,
+        "beta": 2.0,
+        "gamma": 0.6
+      }
+    },
+    "Time-ItemKNN": {
+      "time_sec": 2.829,
+      "Recall@10": 9.1593,
+      "NDCG@10": 5.6394,
+      "Recall@20": 11.9205,
+      "NDCG@20": 6.3363,
+      "best_cfg": {
+        "tau_mult": 1.0,
+        "tau_pos": 2.5
+      }
+    },
+    "STAN": {
+      "time_sec": 4.284,
+      "Recall@10": 9.8805,
+      "NDCG@10": 6.084,
+      "Recall@20": 12.4923,
+      "NDCG@20": 6.7439,
+      "best_cfg": {
+        "tau_mult": 3.0,
+        "tau_pos": 5.0
+      }
+    },
+    "SLIST_Official": {
+      "time_sec": 7.023,
+      "Recall@10": 11.2456,
+      "NDCG@10": 7.08,
+      "Recall@20": 14.0274,
+      "NDCG@20": 7.784,
+      "best_cfg": {
+        "reg": 150.0,
+        "tau_pos": 3.0,
+        "alpha_mix": 0.4
+      }
+    },
+    "TALE_Official": {
+      "time_sec": 7.697,
+      "Recall@10": 11.8689,
+      "NDCG@10": 7.6896,
+      "Recall@20": 14.625,
+      "NDCG@20": 8.3859,
+      "best_cfg": {
+        "reg_weight": 200.0,
+        "tau_train": 10.0,
+        "c": 0.4,
+        "beta": -0.01,
+        "tau_inf": 3.0,
+        "window_days": 180.0
+      }
+    }
+  },
+  "Amazon_Beauty": {
+    "Pop": {
+      "time_sec": 0.186,
+      "Recall@10": 1.4846,
+      "NDCG@10": 0.6503,
+      "Recall@20": 2.1688,
+      "NDCG@20": 0.8206
+    },
+    "GF-CF": {
+      "time_sec": 2.942,
+      "Recall@10": 6.2246,
+      "NDCG@10": 3.5226,
+      "Recall@20": 9.1043,
+      "NDCG@20": 4.2476
+    },
+    "BSPM": {
+      "time_sec": 32.85,
+      "Recall@10": 7.0339,
+      "NDCG@10": 3.9768,
+      "Recall@20": 9.945,
+      "NDCG@20": 4.7098,
+      "best_cfg": {
+        "sharpen_w": 0.1,
+        "power_p": 0.4
+      }
+    },
+    "EASE": {
+      "time_sec": 2.659,
+      "Recall@10": 7.6868,
+      "NDCG@10": 4.2379,
+      "Recall@20": 10.8349,
+      "NDCG@20": 5.0315,
+      "best_cfg": {
+        "reg_weight": 200.0
+      }
+    },
+    "S-Walk": {
+      "time_sec": 15.765,
+      "Recall@10": 9.1312,
+      "NDCG@10": 5.6789,
+      "Recall@20": 12.1406,
+      "NDCG@20": 6.4363,
+      "best_cfg": {
+        "alpha": 4.0,
+        "beta": 4.0,
+        "gamma": 0.6
+      }
+    },
+    "Time-ItemKNN": {
+      "time_sec": 3.363,
+      "Recall@10": 6.8953,
+      "NDCG@10": 4.2094,
+      "Recall@20": 9.7527,
+      "NDCG@20": 4.9277,
+      "best_cfg": {
+        "tau_mult": 1.0,
+        "tau_pos": 2.5
+      }
+    },
+    "STAN": {
+      "time_sec": 5.193,
+      "Recall@10": 8.8763,
+      "NDCG@10": 5.2271,
+      "Recall@20": 11.7247,
+      "NDCG@20": 5.9482,
+      "best_cfg": {
+        "tau_mult": 3.0,
+        "tau_pos": 5.0
+      }
+    },
+    "SLIST_Official": {
+      "time_sec": 8.288,
+      "Recall@10": 9.8332,
+      "NDCG@10": 6.0749,
+      "Recall@20": 12.6325,
+      "NDCG@20": 6.7798,
+      "best_cfg": {
+        "reg": 150.0,
+        "tau_pos": 3.0,
+        "alpha_mix": 0.7
+      }
+    },
+    "TALE_Official": {
+      "time_sec": 8.906,
+      "Recall@10": 10.1283,
+      "NDCG@10": 6.5395,
+      "Recall@20": 12.9857,
+      "NDCG@20": 7.2596,
+      "best_cfg": {
+        "reg_weight": 100.0,
+        "tau_train": 0.5,
+        "c": 0.4,
+        "beta": -0.01,
+        "tau_inf": 3.0,
+        "window_days": 180.0
+      }
+    }
+  },
+  "Amazon_Sports": {
+    "Pop": {
+      "time_sec": 0.705,
+      "Recall@10": 0.9326,
+      "NDCG@10": 0.5284,
+      "Recall@20": 1.7501,
+      "NDCG@20": 0.7339
+    },
+    "GF-CF": {
+      "time_sec": 6.988,
+      "Recall@10": 3.3569,
+      "NDCG@10": 1.858,
+      "Recall@20": 4.8486,
+      "NDCG@20": 2.2331
+    },
+    "BSPM": {
+      "time_sec": 85.575,
+      "Recall@10": 4.3092,
+      "NDCG@10": 2.4472,
+      "Recall@20": 5.9891,
+      "NDCG@20": 2.8694,
+      "best_cfg": {
+        "sharpen_w": 0.1,
+        "power_p": 0.4
+      }
+    },
+    "EASE": {
+      "time_sec": 55.494,
+      "Recall@10": 5.3233,
+      "NDCG@10": 2.9293,
+      "Recall@20": 7.5482,
+      "NDCG@20": 3.4884,
+      "best_cfg": {
+        "reg_weight": 200.0
+      }
+    },
+    "S-Walk": {
+      "time_sec": 42.455,
+      "Recall@10": 4.4665,
+      "NDCG@10": 2.6744,
+      "Recall@20": 5.9554,
+      "NDCG@20": 3.0481,
+      "best_cfg": {
+        "alpha": 2.0,
+        "beta": 2.0,
+        "gamma": 0.6
+      }
+    },
+    "Time-ItemKNN": {
+      "time_sec": 6.762,
+      "Recall@10": 3.5058,
+      "NDCG@10": 1.9856,
+      "Recall@20": 5.0789,
+      "NDCG@20": 2.3793,
+      "best_cfg": {
+        "tau_mult": 1.0,
+        "tau_pos": 2.5
+      }
+    },
+    "STAN": {
+      "time_sec": 12.629,
+      "Recall@10": 5.402,
+      "NDCG@10": 3.1189,
+      "Recall@20": 7.256,
+      "NDCG@20": 3.5873,
+      "best_cfg": {
+        "tau_mult": 3.0,
+        "tau_pos": 5.0
+      }
+    },
+    "SLIST_Official": {
+      "time_sec": 71.229,
+      "Recall@10": 6.0565,
+      "NDCG@10": 3.6757,
+      "Recall@20": 7.9583,
+      "NDCG@20": 4.1559,
+      "best_cfg": {
+        "reg": 150.0,
+        "tau_pos": 3.0,
+        "alpha_mix": 0.7
+      }
+    },
+    "TALE_Official": {
+      "time_sec": 73.019,
+      "Recall@10": 6.7223,
+      "NDCG@10": 4.0536,
+      "Recall@20": 8.6325,
+      "NDCG@20": 4.535,
+      "best_cfg": {
+        "reg_weight": 500.0,
+        "tau_train": 0.5,
+        "c": 0.4,
+        "beta": -0.01,
+        "tau_inf": 3.0,
+        "window_days": 180.0
+      }
+    }
+  }
+}

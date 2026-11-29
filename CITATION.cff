@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or archived experimental outputs, please cite the accompanying UMUAI manuscript."
+title: "How Should Sequential Recommenders Discount the Past? Heavy-Tailed Temporal Kernels, Repeat Consumption, and Periodicity in Closed-Form Item-Item Models"
+version: "1.0.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/chunjieyan/temporal-discounting-closed-form-rec"
+authors:
+  - family-names: Yan
+    given-names: Chunjie
+    orcid: "https://orcid.org/0009-0008-8057-7788"
+  - family-names: Fan
+    given-names: Jingjing
+    orcid: "https://orcid.org/0009-0003-4125-1375"
+keywords:
+  - User modeling
+  - Temporal discounting
+  - Heavy-tailed kernels
+  - Repeat consumption
+  - Sequential recommendation
+  - Closed-form item-item models
