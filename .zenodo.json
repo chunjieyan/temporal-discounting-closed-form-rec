@@ -1,0 +1,26 @@
+{
+  "title": "When Does Kernel Shape Matter? Memory Horizon, Target Protocol, and Temporal Discounting in Closed-Form Sequential Recommenders",
+  "upload_type": "software",
+  "description": "Official reproducibility package (v3.6.0) containing runnable Python code, dataset acquisition manifest, offline JSON result contracts, singularity-free cubic-spline Mittag-Leffler evaluator (< 1e-7 max relative error), complete causal global temporal split (GTS_90) First/Last/Successive, L_max truncation, four-term additive/Shapley decomposition, same-timestamp tie-order sensitivity, three-seed temporal-validated neural and Flashback archives, and vector-figure scripts.",
+  "creators": [
+    {
+      "name": "Yan, Chunjie",
+      "affiliation": "School of Information Engineering & Hebei Key Laboratory of Smart City Perception and Intelligent Computing, Hebei University of Architecture, Zhangjiakou 075000, China",
+      "orcid": "0009-0008-8057-7788"
+    },
+    {
+      "name": "Fan, Jingjing",
+      "affiliation": "School of Information Engineering & Hebei Key Laboratory of Smart City Perception and Intelligent Computing, Hebei University of Architecture, Zhangjiakou 075000, China",
+      "orcid": "0009-0003-4125-1375"
+    }
+  ],
+  "keywords": [
+    "Sequential recommendation",
+    "Temporal discounting",
+    "Memory horizon",
+    "Offline evaluation",
+    "Equivalence testing",
+    "Global temporal split"
+  ],
+  "license": "MIT"
+}

@@ -1,5 +1,5 @@
 """
-V3 UMUAI Revision - Part 1 (Desk-Reject Issues P0-1 + P1-2) Complete Experiments:
+V3 Archived Reference - Part 1 (P0-1 + P1-2) Complete Experiments:
   1) P0-1: Decoupling Training-Side vs. Inference-Side Real-Time Temporal Kernels
      - All 7 datasets (Masked on all 7; Unmasked on KuaiRec, Foursquare-TKY, Gowalla)
      - 4 kernels: Pure_Exp, TALE_Clipped, ML_Exact, Log_Decay

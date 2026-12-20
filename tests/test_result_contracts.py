@@ -1,10 +1,10 @@
 """
-Offline Result Contract & Spline Numerical Accuracy Tests (zero raw data required).
-Verifies archived JSON integrity and key numerical contracts reported in the UMUAI manuscript.
+Offline Result Contract & Mittag-Leffler Spline Accuracy Tests (v3.6.0 DMKD Release).
+Verifies ALL 6 archived JSON contracts including Positional-Only relative TOST equivalence contracts.
 """
 import json
-import math
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,51 +18,62 @@ def load_json(name: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def test_json_contracts():
-    v4p1 = load_json("v4_part1_fair_exp_results.json")
-    v5 = load_json("v5_fixes_results.json")
-    v6 = load_json("v6_fixes_results.json")
-    v7 = load_json("v7_fixes_results.json")
-    v8 = load_json("v8_fixes_results.json")
+def test_dmkd_json_contracts():
+    cf = load_json("v11_closed_form_results.json")
+    ls = load_json("v11_lmax_and_secondary_results.json")
+    nn = load_json("v11_neural_results.json")
+    fb = load_json("v11_flashback_results.json")
+    v12 = load_json("v12_audit_and_sensitivity_results.json")
+    v13 = load_json("v13_audit_results.json")
 
-    # V4 meta check
-    assert abs(v4p1["meta_checks"]["fsq_table13_weighted_exp9"] - 33.8401) < 1e-3
+    expected_ds = [
+        "MovieLens-1M", "KuaiRec", "Amazon_Toys", "Amazon_Beauty",
+        "Amazon_Sports", "Foursquare-TKY", "Gowalla",
+    ]
+    for sp in ["GTS_90", "GTS_85", "GTS_80", "LOO"]:
+        assert sp in cf["splits"]
+        for ds in expected_ds:
+            assert ds in cf["splits"][sp]
 
-    # V5 L_max reconciliation & slow positional checks
-    assert {"Foursquare-TKY", "Gowalla"}.issubset(v5["v5_3_lmax_fairboth_reconciled"].keys())
-    assert {"Foursquare-TKY", "Gowalla"}.issubset(v5["v5_1_slow_positional_control"].keys())
+    for ds in expected_ds:
+        st_tr = cf["splits"]["GTS_90"][ds]["stats"]["train_only"]["ML_Exact_vs_Pure_Exp"]
+        st_bo = cf["splits"]["GTS_90"][ds]["stats"]["both"]["ML_Exact_vs_Pure_Exp"]
+        assert abs(st_tr["abs_diff"]) < 0.20 and abs(st_bo["abs_diff"]) < 0.20
+        for L in ["20", "50", "200", "Full"]:
+            assert L in ls["lmax"][ds]["by_Lmax"]
+        for tgt in ["First", "Last", "Successive"]:
+            assert tgt in v12["n1_multi_target"][ds]
+        e = v12["n7_shapley_decomposition"][ds]["Pure_Exp"]
+        s0 = e["v11_step0_loo_all"]
+        s1 = e["v11_step1_loo_cohort"]
+        f8 = e["factorial_8"]
+        s2 = e["shapley_2factor_all_users"]
+        closed = s0 + (s1 - s0) + (f8["G0_L0_K1"] - s1) + s2["target_gap_shift"] + s2["future_train_leakage"]
+        assert abs(closed - f8["G1_L1_K1"]) < 1e-3, f"Additive partition mismatch on {ds}"
+        assert ds in v13["b3_lag_quantiles"]
 
-    # V6 strict 90% global temporal split
-    assert {"Foursquare-TKY", "Gowalla"}.issubset(v6["v6_2_global_split_cotuned_controls"].keys())
+    assert v12["n1_multi_target"]["Foursquare-TKY"]["Successive"]["stats"]["pos_only_vs_Both_ML"]["equiv_rel_2pct"] is True
+    for tgt in ["First", "Last", "Successive"]:
+        assert v12["n1_multi_target"]["Gowalla"][tgt]["stats"]["pos_only_vs_Both_ML"]["equiv_rel_2pct"] is True
+    assert v12["n1_multi_target"]["MovieLens-1M"]["Successive"]["stats"]["pos_only_vs_Both_ML"]["equiv_rel_5pct"] is True
+    assert v12["n1_multi_target"]["MovieLens-1M"]["Last"]["stats"]["pos_only_vs_Both_ML"]["equiv_rel_5pct"] is False
+    assert v12["n1_multi_target"]["Foursquare-TKY"]["Successive"]["gap_buckets_both"][">30d"]["n"] == 137
 
-    # V7 Constant_S & widened strata
-    assert abs(v7["v7_1_constant_s"]["Foursquare-TKY"]["val_best_test"]["Unmasked_NDCG10"] - 37.9833) < 1e-3
-    assert abs(v7["v7_1_constant_s"]["Gowalla"]["val_best_test"]["Unmasked_NDCG10"] - 40.0193) < 1e-3
-    assert {"Foursquare-TKY", "Gowalla"}.issubset(v7["v7_2_widened_train_only_strata"].keys())
+    for ds in ["MovieLens-1M", "Amazon_Toys", "Amazon_Beauty", "Amazon_Sports"]:
+        for k in ["orig", "item_id_asc", "rand_101", "rand_202", "rand_303"]:
+            assert k in v13["a3b_successive_tie_sensitivity"][ds]["by_order"]
+    assert v13["b4_kuairec_temporal_profile"]["pct_users_at_40_cap"] > 95.0
 
-    # V8 Must-Fix 1-3 & Optional 1 (ML-1M widened tau_inf)
-    v8_const = v8["v8_1_constant_s_full"]
-    assert abs(v8_const["Foursquare-TKY"]["test_curve"]["inf"]["Unmasked_NDCG10"] - 37.9833) < 1e-3
-    assert abs(v8_const["Gowalla"]["test_curve"]["inf"]["Unmasked_NDCG10"] - 40.0193) < 1e-3
-    assert all(
-        cat_info["p_holm_6"] >= 0.50
-        for cat_info in v8["v8_2_widened_categories"]["Foursquare-TKY"].values()
-    ), "All 6 FSQ macro-categories under widened Train-Only must have p_holm_6 >= 0.50!"
+    gow_arp = v12["n9_n10_diagnostics"]["Gowalla"]["mobility_arp_diagnostic"]
+    assert gow_arp["ARP_all"]["ML_plus_ACTR"] < gow_arp["ARP_all"]["ML"] < gow_arp["ARP_all"]["ACT_R"]
+    for ds in expected_ds:
+        for mn in ["SASRec", "TiSASRec", "TiM4Rec", "FuXi-gamma"]:
+            assert len(nn["datasets"][ds]["models"][mn]["per_seed"]) == 3
+    for ds in ["Foursquare-TKY", "Gowalla"]:
+        for vn in ["Flashback_TimeOnly", "Flashback_NoCosine", "Flashback_Full"]:
+            assert len(fb["datasets"][ds][vn]["per_seed"]) == 3
 
-    fsq_ba = v8["v8_2_beyond_accuracy"]["Foursquare-TKY"]
-    gow_ba = v8["v8_2_beyond_accuracy"]["Gowalla"]
-    assert abs(fsq_ba["stats_widened_ML_vs_Exp"]["ARP@10"]["p_holm"] - 0.9159) < 1e-3
-    assert fsq_ba["stats_fairboth_ML_vs_Exp"]["ARP@10"]["p_holm"] < 2e-4
-    assert gow_ba["stats_widened_ML_vs_Exp"]["ARP@10"]["p_holm"] < 1e-60
-    assert gow_ba["stats_fairboth_ML_vs_Exp"]["ARP@10"]["p_holm"] < 1e-40
-
-    ml1m = v8["v8_3_ml1m_widened_tau_inf"]
-    assert ml1m["Constant"]["best_tau_inf"] == "6"
-    assert ml1m["Pure_Exp"]["best_tau_inf"] == "6"
-    assert ml1m["ML_Exact"]["best_tau_inf"] == "6"
-    assert abs(ml1m["ML_Exact_minus_Constant_widened"]["abs_diff"] - 1.8462) < 1e-3
-    assert ml1m["ML_Exact_minus_Constant_widened"]["p_wilcoxon"] < 1e-20
-    print("[PASS] All V4-V8 JSON numerical contracts verified.")
+    print("[PASS] All DMKD closed-form, Pos-Only TOST, multi-target, gap-bucket, additive, tie, neural, and Flashback contracts verified.")
 
 
 def test_mittag_leffler_spline_optional():
@@ -77,10 +88,11 @@ def test_mittag_leffler_spline_optional():
     sys.path.insert(0, str(CODE_DIR))
     from core import ExactMittagLefflerCache
 
-    cache = ExactMittagLefflerCache()
-    cache._disk_path = ""
-    xs = np.array([1e-3, 1e-1, 1.0, 1e1, 1e3, 1e5], dtype=np.float64)
-    approx = cache.evaluate(xs, 0.5)
+    with tempfile.TemporaryDirectory() as tmpd:
+        cache = ExactMittagLefflerCache()
+        cache._disk_path = str(Path(tmpd) / "ml_spline_check.npz")
+        xs = np.array([1e-3, 1e-1, 1.0, 1e1, 1e3, 1e5], dtype=np.float64)
+        approx = cache.evaluate(xs, 0.5)
     exact = erfcx(np.sqrt(xs))
     rel_err = np.max(np.abs(approx - exact) / exact)
     assert rel_err < 1e-7, f"Spline error too high at alpha=0.5: {rel_err:.3e}"
@@ -88,6 +100,6 @@ def test_mittag_leffler_spline_optional():
 
 
 if __name__ == "__main__":
-    test_json_contracts()
+    test_dmkd_json_contracts()
     test_mittag_leffler_spline_optional()
-    print("ALL RESULT CONTRACT TESTS PASSED 100%!")
+    print("ALL DMKD RESULT CONTRACT TESTS PASSED 100%!")
