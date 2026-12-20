@@ -1,4 +1,4 @@
-# When Does Kernel Shape Matter? (v3.6.0 — DMKD Reproducibility Package)
+# When Does Kernel Shape Matter? (v3.6.1 — DMKD Reproducibility Package)
 
 [![Zenodo Concept DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24642718-blue)](https://doi.org/10.5281/zenodo.24642718)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

@@ -1,5 +1,5 @@
 """
-Offline Release Integrity Validator for v3.6.0 DMKD Package (no raw data or GPU required).
+Offline Release Integrity Validator for v3.6.1 DMKD Package (no raw data or GPU required).
 """
 import json
 import re
@@ -47,7 +47,7 @@ def main():
             assert not hits, f"Found hardcoded drive path in {p}: {hits}"
             checked += 1
 
-    print(f"RELEASE VALIDATION v3.6.0 PASSED 100%! ({len(REQUIRED_JSONS)} JSONs, 5 vector PDFs, {checked} clean text files)")
+    print(f"RELEASE VALIDATION v3.6.1 PASSED 100%! ({len(REQUIRED_JSONS)} JSONs, 5 vector PDFs, {checked} clean text files)")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 """
-Offline Result Contract & Mittag-Leffler Spline Accuracy Tests (v3.6.0 DMKD Release).
+Offline Result Contract & Mittag-Leffler Spline Accuracy Tests (v3.6.1 DMKD Release).
 Verifies ALL 6 archived JSON contracts including Positional-Only relative TOST equivalence contracts.
 """
 import json

@@ -1,7 +1,7 @@
 {
   "title": "When Does Kernel Shape Matter? Memory Horizon, Target Protocol, and Temporal Discounting in Closed-Form Sequential Recommenders",
   "upload_type": "software",
-  "description": "Official reproducibility package (v3.6.0) containing runnable Python code, dataset acquisition manifest, offline JSON result contracts, singularity-free cubic-spline Mittag-Leffler evaluator (< 1e-7 max relative error), complete causal global temporal split (GTS_90) First/Last/Successive, L_max truncation, four-term additive/Shapley decomposition, same-timestamp tie-order sensitivity, three-seed temporal-validated neural and Flashback archives, and vector-figure scripts.",
+  "description": "Official reproducibility package (v3.6.1) containing runnable Python code, dataset acquisition manifest, offline JSON result contracts, singularity-free cubic-spline Mittag-Leffler evaluator (< 1e-7 max relative error), complete causal global temporal split (GTS_90) First/Last/Successive, L_max truncation, four-term additive/Shapley decomposition, same-timestamp tie-order sensitivity, three-seed temporal-validated neural and Flashback archives, and vector-figure scripts.",
   "creators": [
     {
       "name": "Yan, Chunjie",

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or archived outputs, please cite the accompanying manuscript and Zenodo concept DOI."
 title: "When Does Kernel Shape Matter? Memory Horizon, Target Protocol, and Temporal Discounting in Closed-Form Sequential Recommenders"
-version: "3.6.0"
+version: "3.6.1"
 date-released: "2026-12-20"
 doi: "10.5281/zenodo.24642718"
 license: MIT
